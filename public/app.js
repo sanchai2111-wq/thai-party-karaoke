@@ -27,6 +27,7 @@ function render(s) {
 function escapeHtml(s) { return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 socket.on('state', render);
 window.onYouTubeIframeAPIReady = function() {
+  if (!isHost) return; // Only the big-screen host owns YouTube playback.
   player = new YT.Player('player', { videoId:'', playerVars:{autoplay:1,controls:1,rel:0,playsinline:1,modestbranding:1}, events:{
     onReady:()=>{playerReady=true;if(state.current){lastVideo=state.current.video_id;player.loadVideoById(state.current.video_id);if(!state.playing)player.pauseVideo();}},
     onStateChange:e=>{if(e.data===YT.PlayerState.ENDED && isAdmin) command('ended');}
