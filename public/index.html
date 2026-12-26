@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100b25"><title>THAI PARTY KARAOKE 2027</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="aurora"></div>
+<header class="topbar"><a class="brand" href="/">🎤 THAI PARTY <span>KARAOKE 2027</span></a><div class="live"><i></i> LIVE PARTY</div></header>
+<main class="shell">
+<section class="hero">
+  <div class="eyebrow">NEW YEAR CELEBRATION • 2027</div>
+  <h1>คืนนี้ร้องให้สุด<br><span>หยุดที่เพลงโปรด!</span></h1>
+  <p>ส่งเพลงจากมือถือของคุณ แล้วมาร้องไปพร้อมกันบนจอใหญ่</p>
+  <div class="hero-actions"><a class="button primary" href="#join">🎵 เพิ่มเพลงของฉัน</a><button class="button ghost" id="hostLogin">⚙ โหมดผู้จัดงาน</button></div>
+</section>
+<section class="layout">
+  <div class="panel player-panel">
+    <div class="panel-heading"><div><small>NOW PLAYING</small><h2>เวทีคาราโอเกะ</h2></div><span class="pill" id="playStatus">รอเพลงถัดไป</span></div>
+    <div class="video-wrap" id="videoWrap"><div id="player"></div><div class="video-empty" id="videoEmpty"><div class="disc">♫</div><h3>เวทีกำลังรอเสียงของคุณ</h3><p>เพิ่มเพลงแรก แล้วเริ่มปาร์ตี้กันเลย!</p></div></div>
+    <div class="now-meta"><div><small>กำลังร้องโดย</small><strong id="singer">ยังไม่มีเพลง</strong></div><div class="equalizer"><b></b><b></b><b></b><b></b><b></b></div></div>
+    <div class="host-controls hidden" id="hostControls"><button data-command="play">▶ เล่น</button><button data-command="pause">Ⅱ หยุด</button><button data-command="next">⏭ ข้ามเพลง</button><button data-command="clear" class="danger">ล้างคิว</button></div>
+  </div>
+  <aside class="panel queue-panel">
+    <div class="panel-heading"><div><small>UP NEXT</small><h2>คิวเพลง <span id="queueCount">0</span></h2></div><span class="queue-icon">♫</span></div>
+    <div id="queue" class="queue-list"><div class="empty">ยังไม่มีเพลงในคิว<br>เป็นคนแรกที่เลือกเพลงเลย!</div></div>
+    <div class="qr-card"><div><strong>ชวนเพื่อนร่วมร้อง</strong><p>สแกน QR เพื่อเพิ่มเพลงจากมือถือ</p></div><img id="qr" alt="QR code สำหรับเข้าร่วม" src="/qr?data=PLACEHOLDER"></div>
+  </aside>
+</section>
+<section class="panel join-panel" id="join">
+  <div class="join-copy"><small>YOUR TURN TO SHINE</small><h2>เลือกเพลงที่ใช่<br><span>แล้วส่งขึ้นเวที!</span></h2><p>วางลิงก์ YouTube เพลงที่อยากร้อง</p></div>
+  <form id="songForm">
+    <label for="nickname">ชื่อเล่นของคุณ</label><input id="nickname" maxlength="24" placeholder="เช่น สันชัย, น้องฟ้า..." required>
+    <label for="songUrl">ลิงก์ YouTube</label><div class="url-row"><input id="songUrl" type="url" placeholder="https://www.youtube.com/watch?v=..." required><button class="button primary" type="submit">＋ เพิ่มเพลง</button></div>
+    <div id="message" class="message" role="status"></div>
+  </form>
+</section>
+<footer>THAI PARTY KARAOKE 2027 · Made for memories & music<br><span>Inspired by WaterMusic by Tonwalter888 · GNU GPL v3.0-or-later</span></footer>
+</main>
+<script src="/socket.io/socket.io.js"></script><script src="https://www.youtube.com/iframe_api"></script><script src="/app.js"></script>
+</body></html>
