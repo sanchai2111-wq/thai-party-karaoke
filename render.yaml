@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: thai-party-karaoke-2027
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health
+    disk:
+      name: karaoke-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /data
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: PUBLIC_URL
+        sync: false
